@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Массажка у Максима 💆‍♀️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Nunito:wght@400;600;700;800&family=Inter:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF9F4;
+    --panel:#FCE9EF;
+    --panel-deep:#F8D6E2;
+    --lilac:#EFE3EE;
+    --berry:#B3174D;
+    --berry-deep:#7E0F38;
+    --berry-soft:#D6577F;
+    --sage:#5E7E58;
+    --sage-bg:#E7EFE3;
+    --gold:#D9A05B;
+    --gold-deep:#B97E3C;
+    --plum:#2C1E2C;
+    --plum-soft:#7A6873;
+    --line: rgba(44,30,44,0.10);
+    --line-strong: rgba(44,30,44,0.16);
+    --shadow-sm: 0 1px 2px rgba(44,30,44,0.04), 0 1px 1px rgba(44,30,44,0.03);
+    --shadow-md: 0 4px 14px rgba(178,30,80,0.08), 0 1px 3px rgba(44,30,44,0.04);
+    --shadow-lg: 0 16px 40px rgba(178,30,80,0.12), 0 4px 10px rgba(44,30,44,0.05);
+    --radius-sm: 12px;
+    --radius-md: 18px;
+    --radius-lg: 26px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background: var(--cream);
+    background-image:
+      radial-gradient(circle at 8% 6%, rgba(179,23,77,0.05) 0, transparent 38%),
+      radial-gradient(circle at 95% 12%, rgba(217,160,91,0.10) 0, transparent 36%),
+      radial-gradient(circle at 50% 100%, rgba(94,126,88,0.06) 0, transparent 42%);
+    color: var(--plum);
+    font-family: 'Nunito', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    min-height:100vh;
+    padding-bottom: 70px;
+  }
+  .wrap{max-width: 900px; margin: 0 auto; padding: 32px 20px 0; position:relative; z-index:1;}
+  ::selection{ background: var(--panel-deep); }
+  :focus-visible{ outline: 2.5px solid var(--berry-soft); outline-offset: 2px; border-radius: 4px; }
+
+  /* ---------- ambient hearts ---------- */
+  .ambient-hearts{ position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .ambient-hearts span{ position:absolute; bottom:-40px; font-size:16px; opacity:0; animation: ambientFloat linear infinite; filter: drop-shadow(0 2px 2px rgba(178,23,77,0.08)); }
+  @keyframes ambientFloat{
+    0%{ opacity:0; transform: translateY(0) translateX(0) rotate(0deg) scale(.7); }
+    8%{ opacity:.5; }
+    50%{ transform: translateY(-52vh) translateX(var(--drift,18px)) rotate(180deg) scale(1); }
+    92%{ opacity:.45; }
+    100%{ opacity:0; transform: translateY(-100vh) translateX(calc(var(--drift,18px)*2)) rotate(330deg) scale(.8); }
+  }
+  @media (prefers-reduced-motion: reduce){ .ambient-hearts{display:none;} }
+
+  /* ---------- header ---------- */
+  header{ display:flex; align-items:flex-end; justify-content:space-between; gap:18px; flex-wrap:wrap; border-bottom: 1px solid var(--line); padding-bottom: 22px; margin-bottom: 22px; }
+  .title-block .eyebrow{ font-family:'Inter'; font-weight:700; letter-spacing:.16em; text-transform:uppercase; font-size:11px; color: var(--berry); margin:0 0 8px 2px; display:flex; align-items:center; gap:8px; }
+  .title-block .eyebrow::before{ content:''; width:5px; height:5px; border-radius:50%; background: var(--gold); display:inline-block; }
+  h1{ font-family:'Fraunces', serif; font-size: 40px; font-weight:600; margin:0; line-height:1.08; color: var(--berry-deep); letter-spacing:-.01em; }
+  h1 i{ font-style:italic; font-weight:500; color: var(--plum); }
+  .subtitle{ font-family:'Caveat', cursive; font-weight:600; font-size:21px; color: var(--berry-soft); margin-top:6px;}
+  .who-toggle{ display:flex; gap:3px; background:#fff; border-radius:999px; padding:4px; border:1px solid var(--line); box-shadow: var(--shadow-sm); }
+  .who-toggle button{ border:none; background:transparent; padding:9px 18px; border-radius:999px; font-family:'Inter'; font-weight:700; font-size:13px; cursor:pointer; color: var(--plum-soft); transition:.18s ease; }
+  .who-toggle button:hover{ color: var(--berry-deep); }
+  .who-toggle button.active{ background: var(--berry-deep); color:#fff; box-shadow: var(--shadow-sm); }
+
+  /* ---------- stat strip ---------- */
+  .stat-strip{ display:grid; grid-template-columns: repeat(4, 1fr); gap:12px; margin-bottom:24px; }
+  .stat-card{ background:#fff; border:1px solid var(--line); border-radius: var(--radius-md); padding:16px 14px; box-shadow: var(--shadow-sm); text-align:center; position:relative; overflow:hidden; }
+  .stat-card .si{ font-size:22px; }
+  .stat-card .sv{ font-family:'Fraunces'; font-weight:700; font-size:22px; color:var(--plum); margin-top:4px; }
+  .stat-card .sl{ font-family:'Inter'; font-size:10px; text-transform:uppercase; letter-spacing:.06em; font-weight:700; color:var(--plum-soft); margin-top:2px;}
+  .stat-card.streak{ background: linear-gradient(160deg,#fff, #FFF3E2); }
+  .stat-card.level{ background: linear-gradient(160deg,#fff, var(--lilac)); }
+  @media (max-width:680px){ .stat-strip{grid-template-columns: repeat(2,1fr);} }
+
+  /* ---------- jar ---------- */
+  .jar-card{ background: linear-gradient(165deg, #fff 0%, var(--panel) 100%); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 24px 26px; display:flex; align-items:center; gap:24px; margin-bottom: 18px; position:relative; overflow:hidden; box-shadow: var(--shadow-md); flex-wrap:wrap; }
+  .jar-card::after{ content:''; position:absolute; top:-40%; right:-10%; width:220px; height:220px; border-radius:50%; background: radial-gradient(circle, rgba(217,160,91,0.16), transparent 70%); pointer-events:none; }
+  .jar-svg{ flex:none; width:104px; height:124px; filter: drop-shadow(0 6px 10px rgba(178,30,80,0.10)); }
+  .balance-info{ flex:1; min-width:180px; position:relative; z-index:1;}
+  .balance-info .label{ font-family:'Inter'; font-size:11px; text-transform:uppercase; letter-spacing:.1em; font-weight:700; color:var(--berry); }
+  .balance-num{ font-family:'Fraunces'; font-weight:600; font-size:34px; margin:4px 0 8px; color:var(--plum); letter-spacing:-.01em;}
+  .balance-num small{ font-family:'Nunito'; font-weight:700; font-size:14px; color:var(--plum-soft);}
+  .progress-track{ height:9px; background:#fff; border-radius:999px; overflow:hidden; border:1px solid var(--line); box-shadow: inset 0 1px 2px rgba(44,30,44,0.05); }
+  .progress-fill{ height:100%; background: linear-gradient(90deg, var(--gold), var(--berry)); border-radius:999px; transition: width .6s cubic-bezier(.22,.9,.3,1); }
+  .progress-cap{ font-family:'Inter'; font-size:12px; color:var(--plum-soft); margin-top:7px; font-weight:600;}
+  .daily-bonus-btn{ flex:none; }
+  .floating-hearts{ position:absolute; inset:0; pointer-events:none; }
+  .floating-hearts span{ position:absolute; font-size:18px; opacity:0; animation: floatUp 1.4s ease-out forwards; }
+  @keyframes floatUp{ 0%{ opacity:0; transform: translateY(0) scale(.6); } 15%{ opacity:1; } 100%{ opacity:0; transform: translateY(-90px) scale(1.1) rotate(12deg); } }
+
+  /* ---------- level card ---------- */
+  .level-card{ background:#fff; border:1px solid var(--line); border-radius: var(--radius-lg); padding:18px 22px; display:flex; align-items:center; gap:16px; margin-bottom:24px; box-shadow: var(--shadow-sm); flex-wrap:wrap; }
+  .level-icon{ flex:none; width:50px; height:50px; border-radius:15px; background: linear-gradient(160deg, var(--lilac), var(--panel-deep)); display:flex; align-items:center; justify-content:center; font-size:24px; box-shadow: var(--shadow-sm); }
+  .level-info{ flex:1; min-width:180px; }
+  .level-info .lvl-label{ font-family:'Inter'; font-size:11px; text-transform:uppercase; letter-spacing:.1em; font-weight:700; color: var(--gold-deep);}
+  .level-info .lvl-name{ font-family:'Fraunces'; font-weight:600; font-size:18px; color: var(--plum); margin-top:2px;}
+  .level-info .lvl-perk{ font-family:'Nunito'; font-size:12.5px; color: var(--plum-soft); margin-top:3px;}
+  .level-track-wrap{ flex:none; width:160px; }
+  .level-track{ height:7px; background: var(--cream); border-radius:999px; overflow:hidden; border:1px solid var(--line);}
+  .level-fill{ height:100%; background: linear-gradient(90deg, var(--sage), var(--gold)); border-radius:999px; transition: width .6s ease;}
+  .level-next{ font-family:'Inter'; font-size:10.5px; color: var(--plum-soft); margin-top:6px; text-align:right; font-weight:600;}
+
+  /* ---------- tabs ---------- */
+  .tab-nav{ display:flex; gap:6px; overflow-x:auto; padding-bottom:4px; margin-bottom:26px; border-bottom:1px solid var(--line); }
+  .tab-btn{ border:none; background:transparent; font-family:'Inter'; font-weight:700; font-size:13.5px; color:var(--plum-soft); padding:10px 6px; cursor:pointer; position:relative; white-space:nowrap; transition:.15s; }
+  .tab-btn:hover{ color: var(--berry-deep); }
+  .tab-btn.active{ color: var(--berry-deep); }
+  .tab-btn.active::after{ content:''; position:absolute; left:0; right:0; bottom:-5px; height:3px; border-radius:3px; background: var(--berry-deep); }
+  .tab-btn .tcount{ display:inline-block; margin-left:5px; background: var(--panel); color:var(--berry-deep); font-size:10.5px; padding:1px 6px; border-radius:999px; font-weight:800;}
+
+  /* ---------- section headers ---------- */
+  .section-head{ display:flex; align-items:baseline; justify-content:space-between; margin: 6px 0 16px; gap: 10px; flex-wrap:wrap;}
+  .section-head h2{ font-family:'Fraunces'; font-weight:600; font-size:23px; color:var(--plum); margin:0; letter-spacing:-.01em;}
+  .section-head .count{ font-family:'Inter'; font-size:11.5px; color:var(--plum-soft); font-weight:700; background: var(--lilac); padding:4px 10px; border-radius:999px;}
+  .section-sub{ font-family:'Nunito'; font-size:13px; color:var(--plum-soft); margin:-10px 0 18px; }
+
+  /* ---------- task cards ---------- */
+  .card-list{ display:flex; flex-direction:column; gap:10px; }
+  .task{ background:#fff; border:1px solid var(--line); border-radius: var(--radius-md); padding:16px 18px; display:flex; align-items:center; gap:16px; box-shadow: var(--shadow-sm); transition: box-shadow .2s, transform .2s; }
+  .task:hover{ box-shadow: 0 6px 18px rgba(178,30,80,0.08); transform: translateY(-1px); }
+  .task .badge{ flex:none; width:48px; height:48px; border-radius: 14px; background: linear-gradient(160deg, var(--panel), var(--panel-deep)); display:flex; flex-direction:column; align-items:center; justify-content:center; font-family:'Inter'; font-weight:800; font-size:15px; color: var(--berry-deep); text-align:center; line-height:1.1; border:1px solid rgba(178,30,80,0.08); }
+  .task .badge span{ font-size:8.5px; font-weight:700; opacity:.7; text-transform:uppercase; letter-spacing:.02em;}
+  .task .body{ flex:1; min-width:0; }
+  .task .body .t{ font-weight:800; font-size:15.5px; color: var(--plum); display:flex; align-items:center; gap:7px; flex-wrap:wrap;}
+  .task .body .pts{ font-family:'Inter'; font-size:12px; color:var(--plum-soft); margin-top:3px; font-weight:600;}
+  .task .actions{ flex:none; display:flex; gap:8px; align-items:center; }
+  .task.pending{ background: linear-gradient(0deg, #FFFAF1, #fff); border-color: rgba(217,160,91,0.25); }
+  .task.done{ opacity:.6; }
+  .diff-tag{ font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:999px; text-transform:uppercase; letter-spacing:.03em; }
+  .diff-easy{ background:#E7EFE3; color:var(--sage); }
+  .diff-medium{ background:#FBF0DC; color:#9a6b1c; }
+  .diff-hard{ background:#FBE0E8; color:var(--berry-deep); }
+  .pill{ font-family:'Inter'; font-size:11px; font-weight:700; padding:6px 12px; border-radius:999px; white-space:nowrap; }
+  .pill.wait{ background:#FBF0DC; color:#9a6b1c; }
+  .pill.ok{ background: var(--sage-bg); color:var(--sage); }
+
+  button.btn{ border:none; cursor:pointer; font-family:'Inter'; font-weight:700; font-size:13px; padding:10px 18px; border-radius:11px; transition: all .15s ease; white-space:nowrap; }
+  button.btn:hover{ transform: translateY(-1px); }
+  button.btn:active{ transform: translateY(0) scale(.97); }
+  .btn.primary{ background: var(--berry-deep); color:#fff; box-shadow: 0 2px 8px rgba(126,15,56,0.25);}
+  .btn.primary:hover{ background: #67082c; box-shadow: 0 4px 12px rgba(126,15,56,0.3);}
+  .btn.ghost{ background:#fff; color:var(--berry-deep); border:1.5px solid var(--line-strong); }
+  .btn.ghost:hover{ background: var(--panel); border-color: var(--berry-soft); }
+  .btn.gold{ background: var(--gold); color:#fff; box-shadow: 0 2px 8px rgba(185,126,60,0.3);}
+  .btn.gold:hover{ background: var(--gold-deep); }
+  .btn:disabled{ opacity:.4; cursor:not-allowed; box-shadow:none; transform:none; }
+  .btn.danger{ background:#fff; color:#a23434; border:1.5px solid #e9c4c4; }
+  .btn.danger:hover{ background:#FCEFEF; }
+
+  .empty{ border: 1.5px dashed var(--line-strong); border-radius: var(--radius-md); padding:30px; text-align:center; color: var(--plum-soft); font-family:'Caveat'; font-weight:600; font-size:18px; background: rgba(255,255,255,0.4); }
+
+  /* ---------- shop ---------- */
+  .shop-card{ background: linear-gradient(155deg, #fff 0%, var(--panel-deep) 160%); border:1px solid var(--line); border-radius: var(--radius-lg); padding:24px; display:flex; gap:20px; align-items:center; flex-wrap:wrap; box-shadow: var(--shadow-md); margin-bottom:24px; }
+  .shop-emoji{ font-size:40px; flex:none; width:60px; height:60px; display:flex; align-items:center; justify-content:center; background:#fff; border-radius:16px; box-shadow: var(--shadow-sm); }
+  .shop-info{ flex:1; min-width:200px; }
+  .shop-info .name{ font-family:'Fraunces'; font-weight:600; font-size:18px; color: var(--plum); }
+  .shop-info .desc{ font-family:'Nunito'; font-size:13px; color:var(--plum-soft); margin-top:3px;}
+  .discount-tag{ font-family:'Inter'; font-weight:800; font-size:11.5px; color:#fff; background: linear-gradient(100deg,var(--gold),var(--berry)); padding:5px 11px; border-radius:999px; }
+
+  .type-grid{ display:flex; flex-direction:column; gap:8px; margin-top:14px; width:100%; }
+  .type-card{ display:flex; align-items:center; justify-content:space-between; gap:12px; background:#fff; border:1.5px solid var(--line); border-radius: var(--radius-sm); padding:13px 16px; cursor:pointer; transition: all .15s ease; }
+  .type-card:hover{ border-color: var(--berry-soft); }
+  .type-card.selected{ border-color: var(--berry-deep); background: var(--panel); box-shadow: var(--shadow-sm); }
+  .type-card .tname{ font-family:'Fraunces'; font-weight:600; font-size:15px; color: var(--plum); }
+  .type-card .tdesc{ font-family:'Nunito'; font-size:12px; color: var(--plum-soft); margin-top:2px; }
+  .type-card .tmeta{ flex:none; text-align:right; }
+  .type-card .tprice{ font-family:'Inter'; font-weight:800; font-size:14px; color: var(--berry-deep); }
+  .type-card .tprice .old{ text-decoration:line-through; color:var(--plum-soft); font-weight:600; font-size:11.5px; margin-right:4px;}
+  .type-card .tdur{ font-family:'Inter'; font-size:10.5px; color: var(--plum-soft); font-weight:600; }
+  .type-row-admin{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff; border:1px solid var(--line); border-radius: var(--radius-sm); padding:12px 16px; box-shadow: var(--shadow-sm); }
+
+  .slots{ display:flex; flex-direction:column; gap:9px; margin-top:16px; }
+  .slot{ display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff; border:1px solid var(--line); border-radius: var(--radius-sm); padding:12px 16px; box-shadow: var(--shadow-sm); }
+  .slot .when{ font-family:'Fraunces'; font-weight:600; font-size:14.5px; color: var(--plum); }
+  .slot.taken{ opacity:.5; }
+  .slot .with{ font-family:'Inter'; font-size:11px; color:var(--plum-soft); margin-top:2px; font-weight:600;}
+
+  /* ---------- achievements ---------- */
+  .ach-grid{ display:grid; grid-template-columns: repeat(auto-fill, minmax(190px,1fr)); gap:12px; }
+  .ach-card{ background:#fff; border:1px solid var(--line); border-radius: var(--radius-md); padding:16px; text-align:center; box-shadow: var(--shadow-sm); transition: .2s; }
+  .ach-card.locked{ opacity:.45; filter: grayscale(.4); }
+  .ach-card.unlocked{ border-color: rgba(217,160,91,0.4); background: linear-gradient(160deg,#fff,#FFF8EC); }
+  .ach-icon{ font-size:30px; }
+  .ach-name{ font-family:'Fraunces'; font-weight:600; font-size:14.5px; margin-top:6px; color:var(--plum);}
+  .ach-desc{ font-family:'Nunito'; font-size:11.5px; color:var(--plum-soft); margin-top:3px; line-height:1.4;}
+
+  /* ---------- admin ---------- */
+  .admin-box{ background:#fff; border:1px solid var(--line); border-radius: var(--radius-md); padding:20px; margin-top:10px; box-shadow: var(--shadow-sm); }
+  .row{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; align-items:center; }
+  select, input, textarea{ font-family:'Inter'; font-size:13.5px; font-weight:600; padding:11px 14px; border-radius: var(--radius-sm); border:1.5px solid var(--line-strong); outline:none; background:#FFFBF8; color: var(--plum); transition: border-color .15s; }
+  input:focus, textarea:focus, select:focus{ border-color: var(--berry-soft); background:#fff; }
+  input[type=text].grow, input[type=datetime-local].grow{ flex:1; min-width:170px; }
+  input[type=number]{ width:100px; }
+
+  .pin-gate{ max-width: 380px; margin: 70px auto; text-align:center; background:#fff; border:1px solid var(--line); border-radius: var(--radius-lg); padding:36px 30px; box-shadow: var(--shadow-lg); }
+  .pin-gate .pin-icon{ font-size:30px; width:56px; height:56px; margin:0 auto 14px; border-radius:16px; background: var(--panel); display:flex; align-items:center; justify-content:center; }
+  .pin-gate h3{ font-family:'Fraunces'; font-weight:600; font-size:23px; color:var(--plum); margin:0 0 6px;}
+  .pin-gate p{ color:var(--plum-soft); font-size:13.5px; margin:0 0 18px; font-family:'Nunito';}
+  .pin-gate input{ width:100%; text-align:center; letter-spacing:.35em; font-size:18px; margin-bottom:14px;}
+
+  .history-item{ font-family:'Nunito'; font-size:13px; color:var(--plum-soft); padding:10px 0; border-bottom:1px solid var(--line); }
+  .history-item:last-child{ border-bottom:none; }
+
+  footer{ text-align:center; color:var(--plum-soft); margin-top:50px; font-family:'Caveat'; font-weight:600; font-size:18px;}
+
+  @media (max-width:560px){
+    h1{font-size:34px;}
+    .jar-card{flex-direction:column; text-align:center;}
+    .level-card{flex-direction:column; text-align:center;}
+    .level-track-wrap{width:100%;}
+  }
+</style>
+</head>
+<body>
+<div class="ambient-hearts" id="ambientHearts"></div>
+<div class="wrap" id="app">
+  <div class="empty" style="margin-top:60px;">Загружаю наши баллики… 💝</div>
+</div>
+
+<script>
+const STORAGE_KEY = 'app-state-v2';
+const ADMIN_PIN = '1408';
+
+const LEVELS = [
+  { min: 0,   name: 'Новенькая кисочка',    icon: '🌱', perk: 'Только начало пути к расслаблению', discount: 0 },
+  { min: 60,  name: 'Старательная кисочка', icon: '🐣', perk: 'Скидка 5% на любой массаж',          discount: 5 },
+  { min: 150, name: 'Любимица массажиста',  icon: '💗', perk: 'Скидка 10% и +10 минут в подарок',   discount: 10 },
+  { min: 300, name: 'Королева расслабления',icon: '👑', perk: 'Скидка 15% и приоритетное время',     discount: 15 },
+  { min: 500, name: 'Легенда массажки',     icon: '🏆', perk: 'Скидка 20% и секретная техника',      discount: 20 },
+];
+
+const DIFF = {
+  easy:   { label: 'Лёгкое',  icon: '🌸', cls: 'diff-easy' },
+  medium: { label: 'Среднее', icon: '🔥', cls: 'diff-medium' },
+  hard:   { label: 'Сложное', icon: '💎', cls: 'diff-hard' },
+};
+
+const ACHIEVEMENTS = [
+  { id:'a1', icon:'🎯', name:'Первый шаг',     desc:'Выполнить первое задание',        check: s => s.tasks.filter(t=>t.status==='done').length >= 1 },
+  { id:'a2', icon:'💪', name:'Трудяга',         desc:'Выполнить 10 заданий',            check: s => s.tasks.filter(t=>t.status==='done').length >= 10 },
+  { id:'a3', icon:'🔥', name:'В ударе',         desc:'Серия 3 дня подряд',              check: s => (s.streak?.count||0) >= 3 },
+  { id:'a4', icon:'⚡', name:'Без остановки',   desc:'Серия 7 дней подряд',             check: s => (s.streak?.count||0) >= 7 },
+  { id:'a5', icon:'💆‍♀️', name:'Первый массаж', desc:'Забронировать первый массаж',     check: s => s.bookings.length >= 1 },
+  { id:'a6', icon:'💝', name:'Коллекционер',    desc:'Накопить 100 баллов за всё время', check: s => s.totalEarned >= 100 },
+  { id:'a7', icon:'👑', name:'Высокий статус',  desc:'Достичь 3 уровня',                check: s => getLevelInfo(s.totalEarned).idx >= 2 },
+  { id:'a8', icon:'🎰', name:'Везунчик',        desc:'Забрать бонус 5 раз',             check: s => (s.dailyBonusClaims||0) >= 5 },
+  { id:'a9', icon:'🏆', name:'Легенда',         desc:'Достичь максимального уровня',     check: s => getLevelInfo(s.totalEarned).idx >= 4 },
+];
+
+function getLevelInfo(totalEarned){
+  let idx = 0;
+  for (let i = 0; i < LEVELS.length; i++) { if (totalEarned >= LEVELS[i].min) idx = i; }
+  const current = LEVELS[idx];
+  const next = LEVELS[idx+1] || null;
+  const pct = next ? Math.min(1, (totalEarned - current.min) / (next.min - current.min)) : 1;
+  return { idx, current, next, pct, toNext: next ? next.min - totalEarned : 0 };
+}
+
+function todayStr(){ return new Date().toISOString().slice(0,10); }
+function yesterdayStr(){ const d = new Date(); d.setDate(d.getDate()-1); return d.toISOString().slice(0,10); }
+
+const DEFAULT_STATE = {
+  balance: 0,
+  totalEarned: 0,
+  streak: { count: 0, lastDate: null },
+  dailyBonusClaims: 0,
+  lastBonusDate: null,
+  tasks: [
+    { id: 't1', title: 'Сделать зарядку утром', points: 5, status: 'available', difficulty: 'easy' },
+    { id: 't2', title: 'Прислать фото с улыбкой', points: 8, status: 'available', difficulty: 'easy' },
+    { id: 't3', title: 'Приготовить что-то вкусное', points: 15, status: 'available', difficulty: 'medium' },
+  ],
+  massageTypes: [
+    { id: 'm1', name: 'Классический массаж', price: 30, duration: 60, desc: 'Расслабляющий массаж всего тела' },
+    { id: 'm2', name: 'Массаж спины и плеч', price: 18, duration: 30, desc: 'Снять напряжение после дня' },
+    { id: 'm3', name: 'Массаж стоп', price: 12, duration: 20, desc: 'Лёгкий и нежный, для уставших ножек' },
+  ],
+  slots: [],
+  bookings: [],
+  history: [ { text: 'Массажка у Максима открылась специально для Лики кисочки 💝' } ],
+};
+
+let state = null;
+let role = 'girl';
+let adminUnlocked = false;
+let selectedTypeId = null;
+let girlTab = 'tasks';
+let adminTab = 'review';
+
+async function loadState(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, true);
+    state = res ? JSON.parse(res.value) : structuredClone(DEFAULT_STATE);
+  }catch(e){ state = structuredClone(DEFAULT_STATE); }
+  if (typeof state.totalEarned !== 'number') state.totalEarned = state.balance || 0;
+  if (!state.massageTypes || !state.massageTypes.length) state.massageTypes = structuredClone(DEFAULT_STATE.massageTypes);
+  if (!state.bookings) state.bookings = [];
+  if (!state.history) state.history = [];
+  if (!state.streak) state.streak = { count:0, lastDate:null };
+  if (typeof state.dailyBonusClaims !== 'number') state.dailyBonusClaims = 0;
+  state.tasks.forEach(t => { if(!t.difficulty) t.difficulty = 'easy'; });
+  selectedTypeId = state.massageTypes[0] ? state.massageTypes[0].id : null;
+  render();
+}
+
+async function saveState(){
+  try{ await window.storage.set(STORAGE_KEY, JSON.stringify(state), true); }
+  catch(e){ console.error('Не удалось сохранить', e); }
+}
+
+function uid(p='id'){ return p + '_' + Math.random().toString(36).slice(2,9); }
+function addHistory(text){ state.history.unshift({ text, ts: Date.now() }); state.history = state.history.slice(0,50); }
+function fmtDate(iso){ try{ return new Date(iso).toLocaleString('ru-RU', { day:'numeric', month:'long', hour:'2-digit', minute:'2-digit' }); }catch(e){ return iso; } }
+
+function bumpStreak(){
+  const today = todayStr();
+  if (state.streak.lastDate === today) return;
+  if (state.streak.lastDate === yesterdayStr()) state.streak.count += 1;
+  else state.streak.count = 1;
+  state.streak.lastDate = today;
+}
+
+/* ---------------- actions ---------------- */
+
+function markTaskDone(id){
+  const t = state.tasks.find(x=>x.id===id);
+  if(!t) return;
+  t.status = 'pending';
+  addHistory(`Лика кисочка выполнила задание «${t.title}» — ждёт подтверждения массажиста Максима ⏳`);
+  saveState(); render();
+}
+
+function approveTask(id){
+  const t = state.tasks.find(x=>x.id===id);
+  if(!t) return;
+  const before = getLevelInfo(state.totalEarned).idx;
+  t.status = 'done';
+  state.balance += t.points;
+  state.totalEarned += t.points;
+  bumpStreak();
+  const after = getLevelInfo(state.totalEarned).idx;
+  addHistory(`Массажист Максим подтвердил «${t.title}» → +${t.points} 💝`);
+  if (after > before) addHistory(`Лика кисочка достигла нового уровня: ${LEVELS[after].icon} ${LEVELS[after].name}!`);
+  saveState(); render(true, after > before);
+}
+
+function rejectTask(id){
+  const t = state.tasks.find(x=>x.id===id);
+  if(!t) return;
+  t.status = 'available';
+  addHistory(`Массажист Максим вернул задание «${t.title}» — нужно повторить 🙈`);
+  saveState(); render();
+}
+
+function addTask(title, points, difficulty){
+  state.tasks.push({ id: uid('t'), title, points: Number(points)||1, status:'available', difficulty: difficulty||'easy' });
+  addHistory(`Массажист Максим добавил новое задание: «${title}» (${points} 💝)`);
+  saveState(); render();
+}
+
+function deleteTask(id){ state.tasks = state.tasks.filter(t=>t.id!==id); saveState(); render(); }
+
+function addSlot(datetime){
+  if(!datetime) return;
+  state.slots.push({ id: uid('s'), datetime, taken:false });
+  state.slots.sort((a,b)=> new Date(a.datetime) - new Date(b.datetime));
+  addHistory(`Массажист Максим открыл новое время для записи: ${fmtDate(datetime)} 🕐`);
+  saveState(); render();
+}
+
+function deleteSlot(id){ state.slots = state.slots.filter(s=>s.id!==id); saveState(); render(); }
+
+function addMassageType(name, price, duration, desc){
+  state.massageTypes.push({ id: uid('m'), name, price: Number(price)||1, duration: Number(duration)||30, desc: desc||'' });
+  addHistory(`Массажист Максим добавил новый вид массажа: «${name}» (${price} 💝)`);
+  saveState(); render();
+}
+
+function deleteMassageType(id){ state.massageTypes = state.massageTypes.filter(m=>m.id!==id); saveState(); render(); }
+function selectType(id){ selectedTypeId = id; render(); }
+
+function priceWithDiscount(price){
+  const lvl = getLevelInfo(state.totalEarned);
+  const discounted = Math.max(1, Math.round(price * (1 - lvl.current.discount/100)));
+  return { discounted, hasDiscount: lvl.current.discount > 0, original: price };
+}
+
+function bookMassage(slotId){
+  const slot = state.slots.find(s=>s.id===slotId);
+  const type = state.massageTypes.find(m=>m.id===selectedTypeId) || state.massageTypes[0];
+  if(!slot || slot.taken || !type) return;
+  const { discounted } = priceWithDiscount(type.price);
+  if(state.balance < discounted){ alert('Пока не хватает баллов 💝'); return; }
+  state.balance -= discounted;
+  slot.taken = true;
+  state.bookings.push({ id: uid('b'), datetime: slot.datetime, price: discounted, typeName: type.name });
+  addHistory(`Лика кисочка записалась на «${type.name}»: ${fmtDate(slot.datetime)} 💆‍♀️✨`);
+  saveState(); render(true);
+}
+
+function claimDailyBonus(){
+  const today = todayStr();
+  if (state.lastBonusDate === today) return;
+  const amount = 3 + Math.floor(Math.random()*10);
+  state.balance += amount;
+  state.totalEarned += amount;
+  state.lastBonusDate = today;
+  state.dailyBonusClaims = (state.dailyBonusClaims||0) + 1;
+  addHistory(`Лика кисочка забрала дневной бонус: +${amount} 💝`);
+  saveState(); render(true);
+}
+
+/* ---------------- render helpers ---------------- */
+
+function heartsConfetti(container){
+  const layer = document.createElement('div');
+  layer.className = 'floating-hearts';
+  container.appendChild(layer);
+  const emojis = ['💖','💝','✨','💕'];
+  for(let i=0;i<7;i++){
+    const s = document.createElement('span');
+    s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.left = (10 + Math.random()*80) + '%';
+    s.style.bottom = '10px';
+    s.style.animationDelay = (Math.random()*0.3)+'s';
+    layer.appendChild(s);
+  }
+  setTimeout(()=>layer.remove(), 1800);
+}
+
+function jarSvg(pct){
+  const fillH = 86 * pct;
+  const y = 110 - fillH;
+  return `
+  <svg class="jar-svg" viewBox="0 0 108 130" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <clipPath id="jarClip"><path d="M22 36 h64 a8 8 0 0 1 8 8 v58 a14 14 0 0 1-14 14 H28 a14 14 0 0 1-14-14 V44 a8 8 0 0 1 8-8 Z"/></clipPath>
+      <linearGradient id="liquid" x1="0" y1="1" x2="0" y2="0">
+        <stop offset="0%" stop-color="#B3174D"/>
+        <stop offset="100%" stop-color="#D9A05B"/>
+      </linearGradient>
+    </defs>
+    <rect x="34" y="10" width="40" height="16" rx="5" fill="#F8D6E2" stroke="#7E0F38" stroke-width="2"/>
+    <path d="M22 36 h64 a8 8 0 0 1 8 8 v58 a14 14 0 0 1-14 14 H28 a14 14 0 0 1-14-14 V44 a8 8 0 0 1 8-8 Z" fill="#fff" stroke="#7E0F38" stroke-width="2.5"/>
+    <g clip-path="url(#jarClip)"><rect x="14" y="${y}" width="80" height="${fillH+20}" fill="url(#liquid)" opacity="0.92"/></g>
+    <text x="54" y="78" text-anchor="middle" font-size="24">💝</text>
+  </svg>`;
+}
+
+function taskBadge(t){ return `<div class="badge">${t.points}<span>баллов</span></div>`; }
+
+function diffTag(d){ const x = DIFF[d]||DIFF.easy; return `<span class="diff-tag ${x.cls}">${x.icon} ${x.label}</span>`; }
+
+/* ---------------- main render ---------------- */
+
+function render(celebrate, levelUp){
+  const app = document.getElementById('app');
+  const cheapest = state.massageTypes.length ? Math.min(...state.massageTypes.map(m=>priceWithDiscount(m.price).discounted)) : 1;
+  const pct = Math.min(1, state.balance / cheapest);
+  const lvl = getLevelInfo(state.totalEarned);
+  const doneCount = state.tasks.filter(t=>t.status==='done').length;
+  const bonusReady = state.lastBonusDate !== todayStr();
+
+  if (role === 'admin' && !adminUnlocked) {
+    app.innerHTML = `
+      <div class="pin-gate">
+        <div class="pin-icon">🔐</div>
+        <h3>Кабинет массажиста Максима</h3>
+        <p>Введи пин-код, чтобы управлять заданиями и записью</p>
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="••••">
+        <button class="btn primary" style="width:100%" onclick="tryUnlock()">Войти</button>
+        <div style="margin-top:14px;"><button class="btn ghost" onclick="setRole('girl')">← Назад к заданиям Лики кисочки</button></div>
+      </div>`;
+    return;
+  }
+
+  const header = `
+    <header>
+      <div class="title-block">
+        <div class="eyebrow">Массажный салон только для своих</div>
+        <h1>Массажка <i>у Максима</i></h1>
+        <div class="subtitle">баллы, уровни и массаж специально для Лики кисочки 💆‍♀️</div>
+      </div>
+      <div class="who-toggle">
+        <button class="${role==='girl'?'active':''}" onclick="setRole('girl')">Лика кисочка</button>
+        <button class="${role==='admin'?'active':''}" onclick="setRole('admin')">Максим</button>
+      </div>
+    </header>
+
+    <div class="stat-strip">
+      <div class="stat-card streak"><div class="si">🔥</div><div class="sv">${state.streak.count}</div><div class="sl">дней подряд</div></div>
+      <div class="stat-card"><div class="si">✅</div><div class="sv">${doneCount}</div><div class="sl">заданий сделано</div></div>
+      <div class="stat-card"><div class="si">💆‍♀️</div><div class="sv">${state.bookings.length}</div><div class="sl">массажей записано</div></div>
+      <div class="stat-card level"><div class="si">${lvl.current.icon}</div><div class="sv">${lvl.idx+1}/${LEVELS.length}</div><div class="sl">уровень</div></div>
+    </div>
+
+    <div class="jar-card" id="jarCard">
+      ${jarSvg(pct)}
+      <div class="balance-info">
+        <div class="label">Баланс баллов Лики кисочки</div>
+        <div class="balance-num">${state.balance} <small>💝</small></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${Math.round(pct*100)}%"></div></div>
+        <div class="progress-cap">${state.balance >= cheapest ? 'Хватает на массаж от Максима! 💆‍♀️' : `до самого доступного массажа осталось ${cheapest - state.balance} 💝`}</div>
+      </div>
+      ${role==='girl' ? `<div class="daily-bonus-btn"><button class="btn gold" ${bonusReady?'':'disabled'} onclick="claimDailyBonus()">${bonusReady ? '🎲 Забрать дневной бонус' : '🎲 Уже забрано сегодня'}</button></div>` : ''}
+    </div>
+
+    <div class="level-card" id="levelCard">
+      <div class="level-icon">${lvl.current.icon}</div>
+      <div class="level-info">
+        <div class="lvl-label">Уровень кисочки</div>
+        <div class="lvl-name">${lvl.current.name}</div>
+        <div class="lvl-perk">${lvl.current.perk}</div>
+      </div>
+      <div class="level-track-wrap">
+        <div class="level-track"><div class="level-fill" style="width:${Math.round(lvl.pct*100)}%"></div></div>
+        <div class="level-next">${lvl.next ? `до «${lvl.next.name}»: ${lvl.toNext} 💝` : 'максимальный уровень достигнут ✨'}</div>
+      </div>
+    </div>
+  `;
+
+  app.innerHTML = header + (role === 'girl' ? renderGirl() : renderAdmin());
+
+  if (celebrate) {
+    const jar = document.getElementById('jarCard'); if (jar) heartsConfetti(jar);
+    if (levelUp) { const lc = document.getElementById('levelCard'); if (lc) heartsConfetti(lc); }
+  }
+}
+
+/* ---------------- girl view ---------------- */
+
+function renderGirl(){
+  const available = state.tasks.filter(t=>t.status==='available');
+  const pending = state.tasks.filter(t=>t.status==='pending');
+  const done = state.tasks.filter(t=>t.status==='done');
+  const freeSlots = state.slots.filter(s=>!s.taken);
+  const selectedType = state.massageTypes.find(m=>m.id===selectedTypeId) || state.massageTypes[0];
+
+  const tabs = `
+    <div class="tab-nav">
+      <button class="tab-btn ${girlTab==='tasks'?'active':''}" onclick="setGirlTab('tasks')">Задания ${available.length?`<span class="tcount">${available.length}</span>`:''}</button>
+      <button class="tab-btn ${girlTab==='shop'?'active':''}" onclick="setGirlTab('shop')">Магазин массажа</button>
+      <button class="tab-btn ${girlTab==='ach'?'active':''}" onclick="setGirlTab('ach')">Достижения</button>
+      <button class="tab-btn ${girlTab==='journal'?'active':''}" onclick="setGirlTab('journal')">Журнал</button>
+    </div>`;
+
+  let body = '';
+
+  if (girlTab === 'tasks') {
+    body = `
+    <div class="section-head"><h2>Задания для тебя, кисочка</h2><div class="count">${available.length} ждут</div></div>
+    <div class="card-list">
+      ${available.length ? available.map(t=>`
+        <div class="task">
+          ${taskBadge(t)}
+          <div class="body"><div class="t">${t.title} ${diffTag(t.difficulty)}</div><div class="pts">+${t.points} баллов за выполнение</div></div>
+          <div class="actions"><button class="btn primary" onclick="markTaskDone('${t.id}')">Готово ✓</button></div>
+        </div>`).join('') : `<div class="empty">Заданий пока нет — Максим скоро что-нибудь придумает 🙈</div>`}
+    </div>
+    ${pending.length ? `
+    <div class="section-head"><h2>На проверке у Максима</h2><div class="count">${pending.length}</div></div>
+    <div class="card-list">
+      ${pending.map(t=>`
+        <div class="task pending">
+          ${taskBadge(t)}
+          <div class="body"><div class="t">${t.title} ${diffTag(t.difficulty)}</div><div class="pts">ожидает подтверждения</div></div>
+          <div class="pill wait">⏳ ждём Максима</div>
+        </div>`).join('')}
+    </div>` : ''}
+    ${done.length ? `
+    <div class="section-head"><h2>Выполненные задания</h2><div class="count">${done.length}</div></div>
+    <div class="card-list">
+      ${done.slice(-6).reverse().map(t=>`
+        <div class="task done">
+          ${taskBadge(t)}
+          <div class="body"><div class="t">${t.title}</div></div>
+          <div class="pill ok">✓ засчитано</div>
+        </div>`).join('')}
+    </div>` : ''}`;
+  }
+
+  if (girlTab === 'shop') {
+    const lvl = getLevelInfo(state.totalEarned);
+    body = `
+    <div class="section-head"><h2>Магазин массажа</h2>${lvl.current.discount>0?`<div class="discount-tag">скидка ${lvl.current.discount}% за уровень</div>`:''}</div>
+    <div class="shop-card">
+      <div class="shop-emoji">💆‍♀️</div>
+      <div class="shop-info">
+        <div class="name">Выбери вид массажа</div>
+        <div class="desc">Каждый вид стоит свои баллы — выбирай и записывайся на свободное время</div>
+      </div>
+      <div class="type-grid">
+        ${state.massageTypes.length ? state.massageTypes.map(m=>{
+          const pw = priceWithDiscount(m.price);
+          return `
+          <div class="type-card ${m.id===selectedTypeId?'selected':''}" onclick="selectType('${m.id}')">
+            <div>
+              <div class="tname">${m.name}</div>
+              <div class="tdesc">${m.desc || ''}</div>
+            </div>
+            <div class="tmeta">
+              <div class="tprice">${pw.hasDiscount?`<span class="old">${pw.original}</span>`:''}${pw.discounted} 💝</div>
+              <div class="tdur">${m.duration} мин</div>
+            </div>
+          </div>`;}).join('') : `<div class="empty">Максим пока не добавил виды массажа</div>`}
+      </div>
+      <div style="width:100%">
+        <div class="section-head" style="margin:14px 0 6px;"><h2 style="font-size:19px;">Свободное время у Максима</h2></div>
+        <div class="slots">
+          ${freeSlots.length ? freeSlots.map(s=>{
+            const pw = selectedType ? priceWithDiscount(selectedType.price) : null;
+            return `
+            <div class="slot">
+              <div><div class="when">${fmtDate(s.datetime)}</div><div class="with">массажист Максим</div></div>
+              <button class="btn primary" ${(!pw || state.balance < pw.discounted) ? 'disabled' : ''} onclick="bookMassage('${s.id}')">Записаться${pw ? ` (${pw.discounted} 💝)` : ''}</button>
+            </div>`;}).join('') : `<div class="empty">Максим пока не открыл свободное время — спроси у него 😉</div>`}
+        </div>
+      </div>
+    </div>`;
+  }
+
+  if (girlTab === 'ach') {
+    body = `
+    <div class="section-head"><h2>Достижения</h2><div class="count">${ACHIEVEMENTS.filter(a=>a.check(state)).length}/${ACHIEVEMENTS.length}</div></div>
+    <div class="section-sub">Маленькие победы на пути к большому расслаблению ✨</div>
+    <div class="ach-grid">
+      ${ACHIEVEMENTS.map(a=>{
+        const unlocked = a.check(state);
+        return `<div class="ach-card ${unlocked?'unlocked':'locked'}">
+          <div class="ach-icon">${unlocked ? a.icon : '🔒'}</div>
+          <div class="ach-name">${a.name}</div>
+          <div class="ach-desc">${a.desc}</div>
+        </div>`;
+      }).join('')}
+    </div>`;
+  }
+
+  if (girlTab === 'journal') {
+    body = `
+    <div class="section-head"><h2>Твои записи на массаж</h2></div>
+    <div class="card-list">
+      ${state.bookings.length ? state.bookings.slice().reverse().map(b=>`
+        <div class="task done" style="opacity:.85;">
+          <div class="badge">💆</div>
+          <div class="body"><div class="t">${b.typeName || 'Массаж у Максима'}</div><div class="pts">${fmtDate(b.datetime)}</div></div>
+          <div class="pill ok">забронировано</div>
+        </div>`).join('') : `<div class="empty">Записей пока нет — загляни в магазин массажа 💝</div>`}
+    </div>
+    <div class="section-head"><h2>История событий</h2></div>
+    <div class="admin-box">
+      ${state.history.length ? state.history.slice(0,16).map(h=>`<div class="history-item">${h.text}</div>`).join('') : `<div class="empty">Пока пусто</div>`}
+    </div>`;
+  }
+
+  return tabs + body + `<footer>с любовью сделано в «Массажке у Максима» для Лики кисочки 💝</footer>`;
+}
+
+function setGirlTab(t){ girlTab = t; render(); }
+
+/* ---------------- admin view ---------------- */
+
+function renderAdmin(){
+  const pending = state.tasks.filter(t=>t.status==='pending');
+  const available = state.tasks.filter(t=>t.status==='available');
+  const done = state.tasks.filter(t=>t.status==='done');
+
+  const tabs = `
+    <div class="tab-nav">
+      <button class="tab-btn ${adminTab==='review'?'active':''}" onclick="setAdminTab('review')">Проверка ${pending.length?`<span class="tcount">${pending.length}</span>`:''}</button>
+      <button class="tab-btn ${adminTab==='tasks'?'active':''}" onclick="setAdminTab('tasks')">Задания</button>
+      <button class="tab-btn ${adminTab==='massage'?'active':''}" onclick="setAdminTab('massage')">Виды массажа</button>
+      <button class="tab-btn ${adminTab==='slots'?'active':''}" onclick="setAdminTab('slots')">Время записи</button>
+      <button class="tab-btn ${adminTab==='history'?'active':''}" onclick="setAdminTab('history')">История</button>
+    </div>`;
+
+  let body = '';
+
+  if (adminTab === 'review') {
+    body = `
+    <div class="section-head"><h2>На проверку</h2><div class="count">${pending.length}</div></div>
+    <div class="card-list">
+      ${pending.length ? pending.map(t=>`
+        <div class="task pending">
+          ${taskBadge(t)}
+          <div class="body"><div class="t">${t.title} ${diffTag(t.difficulty)}</div><div class="pts">Лика кисочка отметила как готово</div></div>
+          <div class="actions">
+            <button class="btn primary" onclick="approveTask('${t.id}')">Подтвердить +${t.points}</button>
+            <button class="btn ghost" onclick="rejectTask('${t.id}')">Вернуть</button>
+          </div>
+        </div>`).join('') : `<div class="empty">Пока нечего проверять 🤍</div>`}
+    </div>`;
+  }
+
+  if (adminTab === 'tasks') {
+    body = `
+    <div class="section-head"><h2>Добавить задание</h2></div>
+    <div class="admin-box">
+      <div class="row">
+        <input class="grow" type="text" id="newTaskTitle" placeholder="Например: устроить мне сюрприз">
+        <input type="number" id="newTaskPoints" placeholder="баллы" min="1" value="10">
+        <select id="newTaskDiff">
+          <option value="easy">🌸 Лёгкое</option>
+          <option value="medium">🔥 Среднее</option>
+          <option value="hard">💎 Сложное</option>
+        </select>
+        <button class="btn primary" onclick="submitAddTask()">Добавить</button>
+      </div>
+    </div>
+    <div class="section-head"><h2>Активные задания</h2><div class="count">${available.length}</div></div>
+    <div class="card-list">
+      ${available.length ? available.map(t=>`
+        <div class="task">
+          ${taskBadge(t)}
+          <div class="body"><div class="t">${t.title} ${diffTag(t.difficulty)}</div></div>
+          <div class="actions"><button class="btn danger" onclick="deleteTask('${t.id}')">Удалить</button></div>
+        </div>`).join('') : `<div class="empty">Все задания разобраны — добавь новые!</div>`}
+    </div>
+    ${done.length ? `<div class="section-head"><h2>Выполнено всего</h2><div class="count">${done.length}</div></div>` : ''}`;
+  }
+
+  if (adminTab === 'massage') {
+    body = `
+    <div class="section-head"><h2>Виды массажа</h2><div class="count">${state.massageTypes.length}</div></div>
+    <div class="admin-box">
+      <div class="row">
+        <input class="grow" type="text" id="newTypeName" placeholder="Название, например: Массаж шеи">
+        <input type="number" id="newTypePrice" placeholder="баллы" min="1" value="20">
+        <input type="number" id="newTypeDuration" placeholder="мин" min="5" value="30">
+        <button class="btn primary" onclick="submitAddType()">Добавить вид</button>
+      </div>
+      <div class="row"><input class="grow" type="text" id="newTypeDesc" placeholder="Короткое описание (необязательно)"></div>
+      <div class="slots">
+        ${state.massageTypes.length ? state.massageTypes.map(m=>`
+          <div class="type-row-admin">
+            <div><div class="tname" style="font-size:14.5px;">${m.name}</div><div class="tdesc">${m.desc ? m.desc + ' · ' : ''}${m.duration} мин</div></div>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <div class="tprice">${m.price} 💝</div>
+              <button class="btn danger" onclick="deleteMassageType('${m.id}')">Удалить</button>
+            </div>
+          </div>`).join('') : `<div class="empty">Видов массажа пока нет — добавь первый!</div>`}
+      </div>
+    </div>`;
+  }
+
+  if (adminTab === 'slots') {
+    body = `
+    <div class="section-head"><h2>Время для записи</h2><div class="count">${state.slots.length}</div></div>
+    <div class="admin-box">
+      <div class="row"><input class="grow" type="datetime-local" id="newSlot"><button class="btn primary" onclick="submitAddSlot()">Открыть время</button></div>
+      <div class="slots">
+        ${state.slots.length ? state.slots.map(s=>`
+          <div class="slot ${s.taken?'taken':''}">
+            <div><div class="when">${fmtDate(s.datetime)}</div><div class="with">${s.taken ? 'занято Ликой кисочкой 💆‍♀️' : 'свободно'}</div></div>
+            <button class="btn ghost" onclick="deleteSlot('${s.id}')">Удалить</button>
+          </div>`).join('') : `<div class="empty">Слотов нет — добавь время, когда сможешь сделать массаж</div>`}
+      </div>
+    </div>`;
+  }
+
+  if (adminTab === 'history') {
+    body = `
+    <div class="section-head"><h2>История</h2></div>
+    <div class="admin-box">
+      ${state.history.length ? state.history.slice(0,20).map(h=>`<div class="history-item">${h.text}</div>`).join('') : `<div class="empty">Пока пусто</div>`}
+    </div>`;
+  }
+
+  return tabs + body + `<footer>панель управления «Массажкой у Максима» 💼</footer>`;
+}
+
+function setAdminTab(t){ adminTab = t; render(); }
+
+/* ---------------- ui handlers ---------------- */
+
+function setRole(r){ role = r; if (r !== 'admin') adminUnlocked = false; render(); }
+
+function tryUnlock(){
+  const v = document.getElementById('pinInput').value;
+  if (v === ADMIN_PIN) { adminUnlocked = true; render(); }
+  else alert('Неверный пин-код 🙈');
+}
+
+function submitAddTask(){
+  const title = document.getElementById('newTaskTitle').value.trim();
+  const points = document.getElementById('newTaskPoints').value;
+  const diff = document.getElementById('newTaskDiff').value;
+  if(!title){ alert('Напиши задание'); return; }
+  addTask(title, points, diff);
+}
+
+function submitAddSlot(){
+  const v = document.getElementById('newSlot').value;
+  if(!v){ alert('Выбери дату и время'); return; }
+  addSlot(v);
+}
+
+function submitAddType(){
+  const name = document.getElementById('newTypeName').value.trim();
+  const price = document.getElementById('newTypePrice').value;
+  const duration = document.getElementById('newTypeDuration').value;
+  const desc = document.getElementById('newTypeDesc').value.trim();
+  if(!name){ alert('Напиши название вида массажа'); return; }
+  addMassageType(name, price, duration, desc);
+}
+
+window.tryUnlock = tryUnlock;
+window.setRole = setRole;
+window.markTaskDone = markTaskDone;
+window.approveTask = approveTask;
+window.rejectTask = rejectTask;
+window.deleteTask = deleteTask;
+window.deleteSlot = deleteSlot;
+window.bookMassage = bookMassage;
+window.submitAddTask = submitAddTask;
+window.submitAddSlot = submitAddSlot;
+window.submitAddType = submitAddType;
+window.deleteMassageType = deleteMassageType;
+window.selectType = selectType;
+window.setGirlTab = setGirlTab;
+window.setAdminTab = setAdminTab;
+window.claimDailyBonus = claimDailyBonus;
+
+function spawnAmbientHearts(){
+  const layer = document.getElementById('ambientHearts');
+  if(!layer) return;
+  const emojis = ['💗','💝','💕','✨','💖'];
+  const count = window.innerWidth < 560 ? 9 : 16;
+  for(let i=0;i<count;i++){
+    const s = document.createElement('span');
+    s.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    s.style.left = Math.random()*100 + '%';
+    s.style.fontSize = (12 + Math.random()*14) + 'px';
+    s.style.setProperty('--drift', (Math.random()*60-30) + 'px');
+    s.style.animationDuration = (10 + Math.random()*10) + 's';
+    s.style.animationDelay = (Math.random()*-20) + 's';
+    layer.appendChild(s);
+  }
+}
+spawnAmbientHearts();
+loadState();
+</script>
+</body>
+</html>
